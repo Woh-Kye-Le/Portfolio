@@ -94,6 +94,33 @@
         </article>
 
         <article class="card" data-lang="cpp">
+          <img class="wide" src="images/seam-carving-comparison.jpg" alt="Seam carving comparison sheet for a coffee cup photo: dynamic-programming seams, greedy seams, the difference between them, the original, and both resized results" loading="lazy">
+          <div class="card-body">
+            <h3>Seam Carving</h3>
+            <p class="meta">CSD3131 · Team of 6 · Oct – Nov 2026</p>
+            <p>
+              Content-aware image resizing that removes the lowest-energy seams. I did
+              question 3: a greedy seam finder (cheapest of 3 reachable pixels per row, with
+              fixed tie-breaking) and a compare mode that runs it against the dynamic-programming
+              finder, writes a 2x3 sheet of seam maps and results, and prints PSNR and best-of-3
+              timings. A hand-built grid shows greedy trapped in a local minimum while DP finds
+              a cheaper seam. Greedy's seam search is over 60x faster, but a whole run is only
+              about 2x faster because the energy map is recomputed after every seam.
+            </p>
+            <ul class="tags">
+              <li>C++17</li>
+              <li>Dynamic programming</li>
+              <li>Greedy</li>
+              <li>CMake</li>
+              <li>Visual Studio</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Woh-Kye-Le/portfolio/tree/main/School_Project/CSD3131-assignment2" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-lang="cpp">
           <div class="media">
             <div class="thumb">Taken: Echoes of the Arena</div>
             <video src="videos/EchoesOfTheArenas.mp4#t=0.1" controls muted loop playsinline preload="metadata"

@@ -169,3 +169,36 @@ cd School_Project\gam300-Atelier3D\apps\desktop
 ```
 
 The full project README, design documents and about 900 unit tests are in the project folder. The team's own repository is [L1nceLin/Atelier3D](https://github.com/L1nceLin/Atelier3D).
+
+---
+
+### CSD3131 — Seam Carving (Assignment 2)
+
+| | |
+|---|---|
+| **Folder** | `School_Project/CSD3131-assignment2` |
+| **Duration** | Oct – Nov 2026 |
+| **Team** | Group of 6 |
+| **Language** | C++17 |
+| **Libraries** | None. Image reading and writing use the bundled single-header `stb_image` / `stb_image_write`; built with Visual Studio or CMake |
+| **My Role** | Question 3: greedy seam finder, greedy-vs-DP analysis and compare mode; also the console menu, one-click build/clean scripts and the CMake target |
+
+**About the project**
+Content-aware image shrinking: the program finds the lowest-energy vertical (and horizontal) seams in an image and removes them, so a picture gets smaller without squashing what is in it. The seam finders are interchangeable, so the same pipeline runs with dynamic programming, a greedy finder or a graph-cut finder. The assignment was split across the team and I did question 3; the other finders were written by teammates.
+
+![Seam carving comparison sheet: DP seams, greedy seams, seam difference, original, DP result, greedy result](docs/images/seam-carving-comparison.jpg)
+
+**What I built**
+- **Greedy seam finder** — takes the cheapest of the 3 reachable pixels in each row, so a seam costs O(width + height) time. Ties are broken straight, then left, then right, so runs repeat exactly.
+- **Where greedy fails** — a hand-built grid traps greedy in a local minimum while brute force confirms dynamic programming finds a cheaper seam. This is backed by 12 checks (seams are connected, cost matches, target size reached).
+- **Compare mode** — runs both finders on one image, writes a 2x3 sheet (DP seams, greedy seams, seam difference, original, DP result, greedy result) and prints PSNR and best-of-3 timings. Greedy's seam search is over 60x faster, yet a whole run is only about 2x faster, because the energy map is recomputed after every seam.
+- **Tooling** — the console menu, one-click `build.bat` / `clean.bat` and a CMake target, so the team ran it in Visual Studio or CMake; the CMake build also passes its tests with g++ on Linux.
+
+**Run it**
+Open `SeamCarving.sln` in Visual Studio 2022, choose **Release | x64** and press F5, or double-click `bat\build.bat`. From the command line:
+
+```text
+SeamCarving.exe --compare input/astronaut.png 384 512
+```
+
+Results are written to `SeamCarving/output/`. The project's own [README](School_Project/CSD3131-assignment2/README.md) lists every option and output file.
